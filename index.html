@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!--
+    index.html
+    Site de estudo completo (arquivo único de conteúdo) sobre:
+    - Git
+    - Comandos Linux
+    - Publicação de páginas estáticas (GitHub, Vercel, Netlify)
+    - HTTPS
+    - DNS
+
+    Este arquivo foi escrito para estudo: contém conteúdo visível e muitos comentários explicativos.
+    Mantenha style.css no mesmo diretório e vinculado abaixo.
+  -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Revisão: Publicar Aplicações Web — Git • Linux • GitHub • Vercel • Netlify • HTTPS • DNS</title>
+  <meta name="description" content="Material de estudo comentado sobre Git, comandos Linux, publicação estática (GitHub/Vercel/Netlify), HTTPS e DNS.">
+
+  <!-- Link para o arquivo CSS separado -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ============================
+       CABEÇALHO / NAVEGAÇÃO
+       ============================ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1>Publicar Aplicações Web — Guia completo (estudo)</h1>
+      <p class="subtitle">Git · Linux · GitHub · Vercel · Netlify · HTTPS · DNS</p>
+
+      <!-- Navegação interna para seções -->
+      <nav class="nav">
+        <a href="#git" class="btn">Git</a>
+        <a href="#linux" class="btn">Linux (comandos)</a>
+        <a href="#publicar" class="btn">Publicar (GitHub / Vercel / Netlify)</a>
+        <a href="#https" class="btn">HTTPS</a>
+        <a href="#dns" class="btn">DNS</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================
+       CONTEÚDO PRINCIPAL
+       ============================ -->
+  <main class="container">
+
+    <!-- -------------
+         INTRO
+         ------------- -->
+    <section id="intro" class="card">
+      <h2>Objetivo deste material</h2>
+      <p>
+        Revisar e consolidar os conceitos da unidade curricular <strong>Publicar Aplicações Web</strong>.
+        Este site contém explicações teóricas e práticas, exemplos de comandos e passo-a-passo para publicar
+        um site estático usando <strong>GitHub</strong>, <strong>Vercel</strong> e <strong>Netlify</strong>.
+      </p>
+      <p class="note">
+        <strong>Como estudar com este material:</strong> leia as seções com calma, copie os comandos para testar no seu terminal,
+        e use o código como base para seu repositório. Substitua os espaços marcados por <code>[SEU_NOME]</code> e [REPO_URL] quando necessário.
+      </p>
+    </section>
+
+    <!-- -------------
+         GIT
+         ------------- -->
+    <section id="git" class="card">
+      <h2>Git — Controle de versão</h2>
+
+      <!-- Visível: resumo para estudo -->
+      <p>
+        O <strong>Git</strong> é um sistema de controle de versão distribuído. Ele permite:
+      </p>
+      <ul>
+        <li>Registrar alterações no código (commits).</li>
+        <li>Manter histórico (voltar no tempo, ver diferenças).</li>
+        <li>Trabalhar em branches (ramificações) e colaborar com outros via repositórios remotos (ex.: GitHub).</li>
+      </ul>
+
+      <h3>Fluxo básico (comandos essenciais)</h3>
+      <pre class="code">
+# Inicializar repositório local
+git init
+
+# Verificar estado dos arquivos (modificados, não rastreados)
+git status
+
+# Adicionar arquivos para "staging" (preparar para commit)
+git add index.html style.css
+
+# Criar commit com mensagem
+git commit -m "Primeiro commit: site de revisão"
+
+# Adicionar origem remota (após criar repositório no GitHub)
+git remote add origin https://github.com/SEU_USUARIO/NOME_REPO.git
+
+# Enviar para o ramo principal (main/master)
+git push -u origin main
+      </pre>
+
+      <h3>Explicação passo a passo</h3>
+      <ol>
+        <li><strong>git init</strong> — inicia um repositório Git na pasta atual criando a pasta oculta <code>.git/</code>.</li>
+        <li><strong>git add</strong> — move alterações para a área de preparação (staging). Você pode usar <code>git add .</code> para adicionar tudo.</li>
+        <li><strong>git commit</strong> — cria um snapshot com mensagem descritiva (boa prática: mensagens claras).</li>
+        <li><strong>git remote add origin ...</strong> — conecta seu repositório local a um remoto (GitHub).</li>
+        <li><strong>git push</strong> — envia commits locais para o repositório remoto.</li>
+      </ol>
+
+      <h3>Boas práticas</h3>
+      <ul>
+        <li>Commits pequenos e frequentes (cada alteração lógica em um commit).</li>
+        <li>Mensagens de commit claras: <em>verbo no infinitivo + objetivo</em> ("Adicionar README", "Corrigir layout header").</li>
+        <li>Use branches para features: <code>git checkout -b feature/nome</code>.</li>
+      </ul>
+
+      <!-- Nota técnica -->
+      <p class="small">
+        Observação: Git é local por design — o repositório remoto (ex.: GitHub) apenas facilita colaboração e hospedagem do histórico.
+      </p>
+    </section>
+
+    <!-- -------------
+         LINUX
+         ------------- -->
+    <section id="linux" class="card">
+      <h2>Comandos Linux essenciais</h2>
+
+      <p>
+        Para publicar e gerenciar projetos, é comum usar um terminal Linux (ou Git Bash no Windows). Aqui estão comandos básicos:
+      </p>
+
+      <h3>Comandos para navegar e manipular arquivos</h3>
+      <pre class="code">
+# Mostrar diretório atual
+pwd
+
+# Listar arquivos (ls) - use -la para detalhes
+ls -la
+
+# Mudar diretório
+cd pasta-do-projeto
+
+# Criar pasta
+mkdir meu-projeto
+
+# Criar arquivo (ex.: index.html)
+touch index.html
+
+# Abrir editor (ex.: nano)
+nano README.md
+
+# Copiar / mover / remover
+cp arquivo destino
+mv arquivo destino
+rm arquivo            # cuidado: remove arquivo
+rm -rf pasta          # remove pasta recursivamente (muito perigoso)
+      </pre>
+
+      <h3>Permissões e execução</h3>
+      <pre class="code">
+# Mostrar permissões
+ls -l
+
+# Tornar script executável
+chmod +x script.sh
+
+# Executar script
+./script.sh
+      </pre>
+
+      <h3>Dica prática</h3>
+      <p class="small">
+        Sempre tenha cuidado com <code>rm -rf</code> — ele exclui sem perguntar. Para evitar problemas, use backups ou controle de versão.
+      </p>
+    </section>
+
+    <!-- -------------
+         PUBLICAR: GitHub / Vercel / Netlify
+         ------------- -->
+    <section id="publicar" class="card">
+      <h2>Como publicar páginas estáticas</h2>
+      <p>
+        Páginas estáticas são HTML/CSS/JS que não precisam de servidor para gerar conteúdo dinâmico (ou usam APIs externas).
+        Três formas populares de publicar:
+      </p>
+
+      <h3>1) GitHub (GitHub Pages)</h3>
+      <p>GitHub Pages permite publicar sites estáticos diretamente de um repositório GitHub.</p>
+      <ol>
+        <li>Crie um repositório no GitHub (público ou privado com Pages ativado).</li>
+        <li>Faça push do seu código (index.html e style.css) para o branch <code>main</code> (ou <code>gh-pages</code>).</li>
+        <li>No repositório > Settings > Pages, escolha a branch e diretório (/root ou /docs) e salve. Em minutos, o site estará disponível em <code>https://SEU_USUARIO.github.io/NOME_REPO/</code>.</li>
+      </ol>
+      <p class="code">
+        Observação: GitHub Pages fornece HTTPS automaticamente (certificado via Let's Encrypt).
+      </p>
+
+      <h3>2) Vercel (recomendado para projetos estáticos e frameworks)</h3>
+      <p>Vercel conecta ao GitHub e publica automaticamente ao detectar commits.</p>
+      <ol>
+        <li>Crie conta em <strong>vercel.com</strong> e conecte o GitHub.</li>
+        <li>Import Project → selecione o repositório.</li>
+        <li>Vercel detecta que é um site estático e publica automaticamente. Você terá uma URL como <code>https://nome-projeto.vercel.app</code>.</li>
+        <li>Configurações adicionais: domínio personalizado, variáveis de ambiente, rewrites/redirects se necessário.</li>
+      </ol>
+
+      <h3>3) Netlify</h3>
+      <p>Netlify também conecta ao GitHub e publica projetos estáticos com CI/CD automático.</p>
+      <ol>
+        <li>Crie conta em <strong>netlify.com</strong> e conecte ao GitHub.</li>
+        <li>New site from Git → selecione repositório e branch.</li>
+        <li>Netlify constrói e publica; você recebe uma URL <code>https://nombresite.netlify.app</code>.</li>
+      </ol>
+
+      <h3>Comparação rápida</h3>
+      <table class="compare">
+        <thead><tr><th>Plataforma</th><th>Ideal para</th><th>HTTPS</th></tr></thead>
+        <tbody>
+          <tr><td>GitHub Pages</td><td>Sites simples, documentação</td><td>Sim (Let's Encrypt)</td></tr>
+          <tr><td>Vercel</td><td>Projetos estáticos + frameworks (Next.js)</td><td>Sim</td></tr>
+          <tr><td>Netlify</td><td>Sites estáticos, pipelines</td><td>Sim</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Passo-a-passo prático (resumo)</h3>
+      <pre class="code">
+# 1) Localmente
+git init
+git add .
+git commit -m "Site de revisão: index + style"
+
+# 2) Criar repo no GitHub (via site) → copiar URL e executar:
+git remote add origin https://github.com/SEU_USUARIO/NOME_REPO.git
+git push -u origin main
+
+# 3) Ir ao Vercel / Netlify → Importar projeto → Publicar
+      </pre>
+      <p class="small">
+        Obs: Se usar frameworks (React, Next.js), Vercel automatiza builds; para site estático simples não é necessário configurar build.
+      </p>
+    </section>
+
+    <!-- -------------
+         HTTPS
+         ------------- -->
+    <section id="https" class="card">
+      <h2>🔒 HTTPS — Segurança de transporte</h2>
+
+      <p>
+        <strong>HTTPS</strong> (HTTP sobre TLS/SSL) criptografa a comunicação entre cliente e servidor.
+        Principais benefícios:
+      </p>
+      <ul>
+        <li><strong>Confidencialidade</strong>: dados trafegam criptografados (não legíveis por terceiros).</li>
+        <li><strong>Autenticação</strong>: certificado digital garante que o site é verdadeiro.</li>
+        <li><strong>Integridade</strong>: impede modificação dos dados em trânsito.</li>
+      </ul>
+
+      <h3>Como funciona (visão simplificada)</h3>
+      <ol>
+        <li>O servidor apresenta um certificado digital (emitido por uma CA — Certificate Authority).</li>
+        <li>O cliente verifica o certificado (cadeia de confiança).</li>
+        <li>Realiza-se o handshake TLS para negociar chaves de sessão.</li>
+        <li>Dados são trocados cifrados com algoritmos simétricos (por performance).</li>
+      </ol>
+
+      <h3>Certificados</h3>
+      <p>
+        Certificados podem ser gratuitos (Let's Encrypt) ou pagos. Eles contêm: nome do domínio, emissor, validade, chave pública e assinatura digital.
+      </p>
+
+      <h3>HSTS e mixed content</h3>
+      <p>
+        <strong>HSTS</strong> (HTTP Strict Transport Security) força o navegador a sempre usar HTTPS naquele domínio.
+        <strong>Mixed content</strong> ocorre quando uma página HTTPS carrega recursos (scripts, imagens) via HTTP, o que reduz segurança.
+      </p>
+
+      <h3>Como ver se um site usa HTTPS</h3>
+      <ul>
+        <li>O URL começa com <code>https://</code>.</li>
+        <li>O navegador mostra um cadeado 🔒 ao lado da URL (clique para detalhes do certificado).</li>
+      </ul>
+    </section>
+
+    <!-- -------------
+         DNS
+         ------------- -->
+    <section id="dns" class="card">
+      <h2>🌐 DNS — Domain Name System</h2>
+
+      <p>
+        O DNS resolve nomes legíveis (domínios) em endereços IP que as máquinas utilizam para se conectar.
+        Sem DNS, precisaríamos digitar números IP manualmente.
+      </p>
+
+      <h3>Componentes do DNS</h3>
+      <ul>
+        <li><strong>Resolver</strong>: geralmente do provedor de internet (ou 8.8.8.8 do Google / 1.1.1.1 Cloudflare).</li>
+        <li><strong>Servidores autoritativos</strong>: guardam os registros (A, AAAA, CNAME, MX, TXT, etc).</li>
+        <li><strong>Cache</strong>: respostas DNS são armazenadas por um tempo (TTL) para velocidade.</li>
+      </ul>
+
+      <h3>Fluxo simplificado</h3>
+      <ol>
+        <li>Você digita <code>www.exemplo.com</code> no navegador.</li>
+        <li>O resolver consulta o DNS para obter o registro A/AAAA com o IP.</li>
+        <li>O navegador usa o IP para abrir conexão com o servidor.</li>
+      </ol>
+
+      <h3>Segurança: DNSSEC, DoH e DoT</h3>
+      <ul>
+        <li><strong>DNSSEC</strong> adiciona assinaturas digitais às respostas para evitar falsificação (DNS spoofing).</li>
+        <li><strong>DoH</strong> (DNS over HTTPS) e <strong>DoT</strong> (DNS over TLS) criptografam consultas DNS para maior privacidade.</li>
+      </ul>
+
+      <h3>Exemplos de registros comuns</h3>
+      <pre class="code">
+# Registro A: nome -> IPv4
+example.com.   3600   IN   A    203.0.113.5
+
+# Registro CNAME: alias -> nome verdadeiro
+www.example.com. 3600 IN CNAME example.com.
+
+# Registro TXT: usado para verificação e SPF
+example.com. 3600 IN TXT "v=spf1 include:spf.provedor.com -all"
+      </pre>
+    </section>
+
+    <!-- -------------
+         CHECKLIST / PASSOS FINAIS
+         ------------- -->
+    <section id="checklist" class="card">
+      <h2>Checklist para entrega prática (resumo)</h2>
+      <ol>
+        <li>Crie repositório no GitHub: <code>https://github.com/SEU_USUARIO/NOME_REPO</code></li>
+        <li>Adicione os arquivos: <code>index.html</code> e <code>style.css</code> e um <code>README.md</code> com: nome completo, descrição e pontos revisados.</li>
+        <li>Faça commits claros e envie para o GitHub.</li>
+        <li>Importe o repositório no Vercel (ou Netlify) e publique. Cole a URL pública no README ou local de entrega.</li>
+        <li>Verifique HTTPS (cadeado) e se o site carrega corretamente.</li>
+      </ol>
+
+      <h3>Template rápido para README.md (cole no repositório)</h3>
+      <pre class="code">
+# Nome do Projeto
+Revisão: Publicar Aplicações Web
+
+**Aluno:** [SEU_NOME_AQUI]
+
+**Descrição:** Projeto de revisão com explicação sobre Git, Linux, publicação (GitHub/Vercel/Netlify), HTTPS e DNS. Contém arquivos index.html e style.css.
+
+**Pontos revisados:**
+- Git: init, add, commit, push, branching
+- Comandos Linux essenciais (cd, ls, mkdir, rm, chmod)
+- Publicação: GitHub Pages, Vercel, Netlify
+- HTTPS: certificados, TLS, HSTS
+- DNS: registros A/CNAME/DNSSEC/DoH
+
+**Link do site:** https://[URL_DO_SEU_SITE]
+
+      </pre>
+
+      <p class="note">
+        Substitua <code>[SEU_NOME_AQUI]</code> e <code>[URL_DO_SEU_SITE]</code> pelos seus dados antes de entregar.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- ============================
+       RODAPÉ
+       ============================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>Material para estudo — Unidade Curricular: Publicar Aplicações Web</p>
+      <p class="small">Feito para fins educacionais. Substitua os placeholders quando subir o repositório.</p>
+    </div>
+  </footer>
+
+  <!-- FIM DO DOCUMENTO -->
+</body>
+</html>

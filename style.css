@@ -1,0 +1,122 @@
+/* style.css
+   Tema: Preto & Amarelo | Estudo detalhado | Botões animados
+   Salve este arquivo como "style.css" no mesmo diretório que index.html
+*/
+
+/* ---------- variáveis de tema ---------- */
+:root{
+  --bg: #070707;
+  --panel: #0f0f0f;
+  --accent: #ffd400; /* amarelo */
+  --muted: #bdbdbd;
+  --text: #eaeaea;
+  --radius: 12px;
+  --container-width: 1100px;
+  --gap: 18px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* reset básico */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background: linear-gradient(180deg,var(--bg), #050505);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.5;
+  font-size:16px;
+}
+
+/* container central */
+.container{
+  width:min(95%, var(--container-width));
+  margin:0 auto;
+  padding:22px 0;
+}
+
+/* header */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:40;
+  padding:20px 0;
+  background:linear-gradient(180deg, rgba(255,212,0,0.03), rgba(0,0,0,0));
+  border-bottom:1px solid rgba(255,212,0,0.04);
+  backdrop-filter: blur(4px);
+}
+.header-inner{display:flex;flex-direction:column;gap:8px;align-items:flex-start;}
+.site-header h1{margin:0;font-size:clamp(18px,2.8vw,26px); color:var(--accent)}
+.subtitle{margin:0;color:var(--muted)}
+
+/* nav */
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.btn{
+  display:inline-block;
+  padding:10px 14px;
+  border-radius:10px;
+  color:var(--accent);
+  text-decoration:none;
+  border:1px solid rgba(255,212,0,0.12);
+  background:transparent;
+  font-weight:600;
+  transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.btn:hover{
+  transform:translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6), 0 0 18px rgba(255,212,0,0.04);
+  background: linear-gradient(90deg, rgba(255,212,0,0.03), rgba(255,212,0,0.01));
+}
+
+/* cards */
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+  border:1px solid rgba(255,255,255,0.03);
+  padding:20px;
+  margin:20px 0;
+  border-radius: var(--radius);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+}
+
+/* headings */
+h2{color:var(--accent); margin:0 0 8px 0}
+h3{color:#fff; margin:10px 0 6px}
+
+/* lists, code, pre */
+ul{color:var(--muted)}
+ol{color:var(--muted)}
+.code, pre, code{
+  background: rgba(0,0,0,0.28);
+  border:1px solid rgba(255,255,255,0.03);
+  padding:12px;
+  border-radius:8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace;
+  color:var(--text);
+  overflow:auto;
+  display:block;
+  white-space:pre-wrap;
+}
+
+/* tabela comparativa simples */
+table.compare{width:100%;border-collapse:collapse;margin-top:10px}
+table.compare th, table.compare td{
+  text-align:left;padding:8px;border-bottom:1px dashed rgba(255,255,255,0.02);color:var(--muted)
+}
+table.compare thead th{color:var(--accent);font-weight:700}
+
+/* rodapé */
+.site-footer{
+  border-top:1px solid rgba(255,255,255,0.02);
+  margin-top:30px;
+  padding:18px 0;
+  color:var(--muted);
+}
+.site-footer p{margin:6px 0}
+
+/* responsividade */
+@media (max-width:800px){
+  .container{padding:14px 0}
+  .nav{gap:8px}
+  .card{padding:14px}
+}
