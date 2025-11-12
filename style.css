@@ -1,122 +1,240 @@
-/* style.css
-   Tema: Preto & Amarelo | Estudo detalhado | Botões animados
-   Salve este arquivo como "style.css" no mesmo diretório que index.html
-*/
-
-/* ---------- variáveis de tema ---------- */
-:root{
-  --bg: #070707;
-  --panel: #0f0f0f;
-  --accent: #ffd400; /* amarelo */
-  --muted: #bdbdbd;
-  --text: #eaeaea;
-  --radius: 12px;
-  --container-width: 1100px;
-  --gap: 18px;
-  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+/* ===== Fundo animado futurista ===== */
+.background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 20% 30%, #004aad, #001b44);
+  background-size: 200% 200%;
+  animation: moveGradient 15s ease infinite;
+  z-index: -1;
 }
 
-/* reset básico */
-*{box-sizing:border-box}
-html,body{height:100%}
-body{
-  margin:0;
-  background: linear-gradient(180deg,var(--bg), #050505);
-  color:var(--text);
-  -webkit-font-smoothing:antialiased;
-  -moz-osx-font-smoothing:grayscale;
-  line-height:1.5;
-  font-size:16px;
+@keyframes moveGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
-/* container central */
-.container{
-  width:min(95%, var(--container-width));
-  margin:0 auto;
-  padding:22px 0;
+/* ===== Layout geral ===== */
+body {
+  margin: 0;
+  font-family: "Poppins", Arial, sans-serif;
+  color: #fff;
+  overflow-x: hidden;
 }
 
-/* header */
-.site-header{
-  position:sticky;
-  top:0;
-  z-index:40;
-  padding:20px 0;
-  background:linear-gradient(180deg, rgba(255,212,0,0.03), rgba(0,0,0,0));
-  border-bottom:1px solid rgba(255,212,0,0.04);
-  backdrop-filter: blur(4px);
-}
-.header-inner{display:flex;flex-direction:column;gap:8px;align-items:flex-start;}
-.site-header h1{margin:0;font-size:clamp(18px,2.8vw,26px); color:var(--accent)}
-.subtitle{margin:0;color:var(--muted)}
-
-/* nav */
-.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
-.btn{
-  display:inline-block;
-  padding:10px 14px;
-  border-radius:10px;
-  color:var(--accent);
-  text-decoration:none;
-  border:1px solid rgba(255,212,0,0.12);
-  background:transparent;
-  font-weight:600;
-  transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
-}
-.btn:hover{
-  transform:translateY(-4px);
-  box-shadow: 0 10px 30px rgba(0,0,0,0.6), 0 0 18px rgba(255,212,0,0.04);
-  background: linear-gradient(90deg, rgba(255,212,0,0.03), rgba(255,212,0,0.01));
+/* ===== Cabeçalho ===== */
+header {
+  text-align: center;
+  padding: 2rem 1rem 1rem;
 }
 
-/* cards */
-.card{
-  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
-  border:1px solid rgba(255,255,255,0.03);
-  padding:20px;
-  margin:20px 0;
-  border-radius: var(--radius);
-  box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+header h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 0 10px #00bfff;
 }
 
-/* headings */
-h2{color:var(--accent); margin:0 0 8px 0}
-h3{color:#fff; margin:10px 0 6px}
-
-/* lists, code, pre */
-ul{color:var(--muted)}
-ol{color:var(--muted)}
-.code, pre, code{
-  background: rgba(0,0,0,0.28);
-  border:1px solid rgba(255,255,255,0.03);
-  padding:12px;
-  border-radius:8px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace;
-  color:var(--text);
-  overflow:auto;
-  display:block;
-  white-space:pre-wrap;
+/* ===== Menu ===== */
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+  padding: 0;
 }
 
-/* tabela comparativa simples */
-table.compare{width:100%;border-collapse:collapse;margin-top:10px}
-table.compare th, table.compare td{
-  text-align:left;padding:8px;border-bottom:1px dashed rgba(255,255,255,0.02);color:var(--muted)
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  position: relative;
+  transition: 0.3s;
 }
-table.compare thead th{color:var(--accent);font-weight:700}
 
-/* rodapé */
-.site-footer{
-  border-top:1px solid rgba(255,255,255,0.02);
-  margin-top:30px;
-  padding:18px 0;
-  color:var(--muted);
+nav a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: #00bfff;
+  transition: 0.3s;
 }
-.site-footer p{margin:6px 0}
 
-/* responsividade */
-@media (max-width:800px){
-  .container{padding:14px 0}
-  .nav{gap:8px}
-  .card{padding:14px}
+nav a:hover::after,
+nav a.active::after {
+  width: 100%;
+}
+
+/* ===== Seção de introdução ===== */
+main {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.intro {
+  max-width: 800px;
+  margin: 2rem auto;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2rem;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 20px rgba(0, 191, 255, 0.3);
+}
+
+.intro h2 {
+  color: #00bfff;
+  text-shadow: 0 0 8px #00bfff;
+}
+
+/* ===== Botões ===== */
+.btn {
+  display: inline-block;
+  background-color: #00bfff;
+  color: #001b44;
+  padding: 0.8rem 1.6rem;
+  border-radius: 30px;
+  text-decoration: none;
+  margin-top: 1.5rem;
+  font-weight: bold;
+  transition: 0.4s;
+  box-shadow: 0 0 10px #00bfff;
+}
+
+.btn:hover {
+  background-color: #fff;
+  color: #004aad;
+  box-shadow: 0 0 20px #00bfff;
+  transform: scale(1.08);
+}
+
+/* ===== Cards ===== */
+.cards, .cards-dicas, .glossario-cards, .charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  max-width: 1000px;
+  margin: 2rem auto 3rem;
+  padding: 0 1rem;
+}
+
+.card, .dica-card, .glossario-card, .chart-card {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 1.5rem;
+  backdrop-filter: blur(8px);
+  transition: 0.4s;
+  box-shadow: 0 0 12px rgba(0, 191, 255, 0.2);
+  text-align: center;
+}
+
+.card:hover, .dica-card:hover, .glossario-card:hover, .chart-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 0 25px rgba(0, 191, 255, 0.5);
+}
+
+.card h3, .dica-card h3, .glossario-card h3, .chart-card h3 {
+  color: #00bfff;
+  text-shadow: 0 0 6px #00bfff;
+  margin-bottom: 0.5rem;
+}
+
+.card p, .dica-card p, .glossario-card p {
+  color: #e6f3ff;
+  font-size: 0.95rem;
+}
+
+/* ===== Simulador ===== */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 400px;
+  margin: 2rem auto;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+label {
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+  color: #00bfff;
+}
+
+input {
+  padding: 0.6rem;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: 1rem;
+  outline: none;
+}
+
+input::placeholder {
+  color: #cce6ff;
+}
+
+input:focus {
+  box-shadow: 0 0 8px #00bfff;
+}
+
+.resultado {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border-radius: 12px;
+  backdrop-filter: blur(6px);
+  transition: 0.4s;
+}
+
+/* ===== Gráficos CSS ===== */
+.chart {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  height: 200px;
+  gap: 0.5rem;
+}
+
+.bar {
+  width: 40px;
+  background-color: rgba(0, 191, 255, 0.6);
+  border-radius: 8px 8px 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding-bottom: 0.2rem;
+  transition: 0.3s;
+}
+
+.bar:hover {
+  background-color: #00bfff;
+  transform: scale(1.1);
+}
+
+.bar.alimentacao { background-color: rgba(0, 191, 255, 0.7); }
+.bar.transporte { background-color: rgba(0, 255, 127, 0.7); }
+.bar.moradia { background-color: rgba(255, 215, 0, 0.7); }
+.bar.lazer { background-color: rgba(255, 105, 180, 0.7); }
+.bar.outros { background-color: rgba(255, 69, 0, 0.7); }
+
+/* ===== Rodapé ===== */
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  background: rgba(0, 0, 0, 0.4);
+  font-size: 0.9rem;
+  margin-top: 2rem;
+  color: #d9e8ff;
 }
