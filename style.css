@@ -1,240 +1,157 @@
-/* ===== Fundo animado futurista ===== */
-.background {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(circle at 20% 30%, #004aad, #001b44);
-  background-size: 200% 200%;
-  animation: moveGradient 15s ease infinite;
-  z-index: -1;
+/* style.css (versão com contraste equilibrado preto e amarelo) */
+
+:root {
+  --bg: #121212;         /* fundo grafite escuro */
+  --panel: #1c1c1c;      /* painéis levemente mais claros */
+  --accent: #e6b800;     /* amarelo mais suave */
+  --muted: #d0d0d0;      /* texto secundário */
+  --text: #f1f1f1;       /* texto principal */
+  --radius: 12px;
+  --container-width: 1100px;
+  --gap: 18px;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-@keyframes moveGradient {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
+/* reset */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
 
-/* ===== Layout geral ===== */
 body {
-  margin: 0;
-  font-family: "Poppins", Arial, sans-serif;
-  color: #fff;
-  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* ===== Cabeçalho ===== */
-header {
-  text-align: center;
-  padding: 2rem 1rem 1rem;
+/* container */
+.container {
+  width: min(95%, var(--container-width));
+  margin: 0 auto;
+  padding: 24px 0;
 }
 
-header h1 {
-  font-size: 2rem;
-  margin-bottom: 0.5rem;
-  text-shadow: 0 0 10px #00bfff;
+/* header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 20px 0;
+  background-color: var(--panel);
+  border-bottom: 2px solid var(--accent);
 }
 
-/* ===== Menu ===== */
-nav ul {
-  list-style: none;
+.header-inner {
   display: flex;
-  justify-content: center;
-  gap: 1.2rem;
-  padding: 0;
+  flex-direction: column;
+  gap: 8px;
 }
 
-nav a {
-  color: #ffffff;
-  text-decoration: none;
-  font-weight: 600;
-  position: relative;
-  transition: 0.3s;
+.site-header h1 {
+  font-size: clamp(20px, 3vw, 28px);
+  color: var(--accent);
+  text-shadow: 0 0 6px rgba(230, 184, 0, 0.3);
 }
 
-nav a::after {
-  content: "";
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 0%;
-  height: 2px;
-  background: #00bfff;
-  transition: 0.3s;
+.subtitle {
+  color: var(--muted);
+  font-size: 15px;
 }
 
-nav a:hover::after,
-nav a.active::after {
-  width: 100%;
+/* navegação */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
 }
 
-/* ===== Seção de introdução ===== */
-main {
-  text-align: center;
-  padding: 2rem 1rem;
-}
-
-.intro {
-  max-width: 800px;
-  margin: 2rem auto;
-  background: rgba(255, 255, 255, 0.1);
-  padding: 2rem;
-  border-radius: 15px;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 0 20px rgba(0, 191, 255, 0.3);
-}
-
-.intro h2 {
-  color: #00bfff;
-  text-shadow: 0 0 8px #00bfff;
-}
-
-/* ===== Botões ===== */
 .btn {
   display: inline-block;
-  background-color: #00bfff;
-  color: #001b44;
-  padding: 0.8rem 1.6rem;
-  border-radius: 30px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  color: var(--bg);
+  background-color: var(--accent);
+  font-weight: 600;
   text-decoration: none;
-  margin-top: 1.5rem;
-  font-weight: bold;
-  transition: 0.4s;
-  box-shadow: 0 0 10px #00bfff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .btn:hover {
-  background-color: #fff;
-  color: #004aad;
-  box-shadow: 0 0 20px #00bfff;
-  transform: scale(1.08);
+  background-color: #ffcc00;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(230, 184, 0, 0.4);
 }
 
-/* ===== Cards ===== */
-.cards, .cards-dicas, .glossario-cards, .charts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem;
-  max-width: 1000px;
-  margin: 2rem auto 3rem;
-  padding: 0 1rem;
+/* cards */
+.card {
+  background-color: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: var(--radius);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
 }
 
-.card, .dica-card, .glossario-card, .chart-card {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 15px;
-  padding: 1.5rem;
-  backdrop-filter: blur(8px);
-  transition: 0.4s;
-  box-shadow: 0 0 12px rgba(0, 191, 255, 0.2);
-  text-align: center;
+/* headings */
+h2 {
+  color: var(--accent);
+  margin-bottom: 8px;
 }
 
-.card:hover, .dica-card:hover, .glossario-card:hover, .chart-card:hover {
-  transform: translateY(-10px) scale(1.05);
-  box-shadow: 0 0 25px rgba(0, 191, 255, 0.5);
+h3 {
+  color: var(--text);
+  margin: 12px 0 6px;
 }
 
-.card h3, .dica-card h3, .glossario-card h3, .chart-card h3 {
-  color: #00bfff;
-  text-shadow: 0 0 6px #00bfff;
-  margin-bottom: 0.5rem;
+/* listas e código */
+ul, ol {
+  color: var(--muted);
+  margin-left: 20px;
 }
 
-.card p, .dica-card p, .glossario-card p {
-  color: #e6f3ff;
-  font-size: 0.95rem;
-}
-
-/* ===== Simulador ===== */
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  max-width: 400px;
-  margin: 2rem auto;
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  text-align: left;
-}
-
-label {
-  margin-bottom: 0.3rem;
-  font-weight: 600;
-  color: #00bfff;
-}
-
-input {
-  padding: 0.6rem;
-  border: none;
+code, pre {
+  background: #222;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 10px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.2);
-  color: white;
-  font-size: 1rem;
-  outline: none;
+  color: var(--accent);
+  overflow-x: auto;
 }
 
-input::placeholder {
-  color: #cce6ff;
+/* tabelas */
+table.compare {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
 }
 
-input:focus {
-  box-shadow: 0 0 8px #00bfff;
+table.compare th, table.compare td {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--muted);
 }
 
-.resultado {
-  margin-top: 2rem;
-  padding: 1.5rem;
-  border-radius: 12px;
-  backdrop-filter: blur(6px);
-  transition: 0.4s;
+table.compare thead th {
+  color: var(--accent);
 }
 
-/* ===== Gráficos CSS ===== */
-.chart {
-  display: flex;
-  justify-content: space-around;
-  align-items: flex-end;
-  height: 200px;
-  gap: 0.5rem;
-}
-
-.bar {
-  width: 40px;
-  background-color: rgba(0, 191, 255, 0.6);
-  border-radius: 8px 8px 0 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  color: #fff;
-  font-size: 0.75rem;
-  font-weight: bold;
-  padding-bottom: 0.2rem;
-  transition: 0.3s;
-}
-
-.bar:hover {
-  background-color: #00bfff;
-  transform: scale(1.1);
-}
-
-.bar.alimentacao { background-color: rgba(0, 191, 255, 0.7); }
-.bar.transporte { background-color: rgba(0, 255, 127, 0.7); }
-.bar.moradia { background-color: rgba(255, 215, 0, 0.7); }
-.bar.lazer { background-color: rgba(255, 105, 180, 0.7); }
-.bar.outros { background-color: rgba(255, 69, 0, 0.7); }
-
-/* ===== Rodapé ===== */
-footer {
+/* rodapé */
+.site-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 30px;
+  padding: 18px 0;
+  color: var(--muted);
   text-align: center;
-  padding: 1.5rem;
-  background: rgba(0, 0, 0, 0.4);
-  font-size: 0.9rem;
-  margin-top: 2rem;
-  color: #d9e8ff;
+}
+
+.site-footer p { margin: 6px 0; }
+
+/* responsividade */
+@media (max-width: 800px) {
+  .container { padding: 14px 0; }
+  .nav { gap: 8px; justify-content: center; }
+  .card { padding: 16px; }
+  .site-header h1 { text-align: center; }
 }
